@@ -1,0 +1,43 @@
+name: System checks
+# Render deploys the system only after these pass. Changes to the website alone do not run them.
+on:
+  pull_request: { paths: [system/**, .github/workflows/system.yml] }
+  push: { branches: [main, claude/kbbf-system], paths: [system/**, .github/workflows/system.yml] }
+  workflow_dispatch: {}
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+defaults: { run: { working-directory: system } }
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services: &db
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: dev }
+        ports: ["5433:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: system/package-lock.json }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:db
+      - run: npm run test:api
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Secret scan
+        run: mkdir /tmp/scan && git archive HEAD . | tar x -C /tmp/scan && docker run --rm -v /tmp/scan:/repo -w /repo ghcr.io/gitleaks/gitleaks:v8.24.3 dir . --redact --no-banner
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services: *db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: system/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- --trace off
+        env: { WIDTHS: "390,768,1440" }

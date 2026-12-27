@@ -1,0 +1,30 @@
+# Render asks for the values marked sync: false when the service is first made. Later ones are added by hand under Environment.
+# From practice to real: docs/go-live.md
+services:
+  - type: web
+    name: kbbf-bms-test
+    runtime: node
+    rootDir: system
+    branch: main
+    region: frankfurt # nearest to the database in Ireland
+    plan: free # sleeps after 15 quiet minutes; use starter or larger before a live drive
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: TEST_SYSTEM, sync: false } # 1 for practice, 0 for real donors. Not fixed here, so an update never turns practice mode back on.
+      - { key: MAIN_SITE, value: https://www.iamkenyanbyblood.org }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SEED_PASSWORD, sync: false }
+      - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: GOOGLE_CLIENT_SECRET, sync: false }
+      - { key: EMAIL_PROVIDER, sync: false }
+      - { key: EMAIL_RESEND_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
+      - { key: SESSION_PEPPER, generateValue: true }
+      - { key: ID_HASH_KEY, generateValue: true }
+      - { key: ID_ENCRYPTION_KEYS, generateValue: true }
+      - { key: DB_POOL, value: "5" } # Supabase's free session pooler allows 15 connections; two versions overlap during a deploy
