@@ -3,7 +3,8 @@
   "services": {
     "app": {
       "root": ".",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "installCommand": "npm install --legacy-peer-deps"
     }
   },
   "rewrites": [
