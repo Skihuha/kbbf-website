@@ -7,6 +7,11 @@ import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+// Both open the blood mobilisation system. They are plain links, not <Link>,
+// because /bms is a separate app and needs a full page load.
+const SIGN_IN = "/bms/login"
+const SIGN_UP = "/bms/register"
+
 // Dropdown menu component for navigation
 function DropdownMenu({ link, scrolled }: { link: any, scrolled: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,6 +58,17 @@ function DropdownMenu({ link, scrolled }: { link: any, scrolled: boolean }) {
               {childLink.name}
             </Link>
           ))}
+          {/* Between 768 and 1280 wide the bar has no room for the two buttons */}
+          {link.name === "Resources" && (
+            <div className="xl:hidden mt-1 border-t border-gray-200 pt-1">
+              <a href={SIGN_IN} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-[#DC241f]">
+                Sign in
+              </a>
+              <a href={SIGN_UP} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-[#DC241f]">
+                Sign up
+              </a>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -135,6 +151,28 @@ export default function Header() {
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center">
+            <a
+              href={SIGN_IN}
+              className={cn(
+                "hidden xl:inline-flex items-center font-medium text-sm transition-colors py-2 px-4 rounded-md",
+                scrolled
+                  ? "text-black hover:bg-[#006600]/10 hover:text-[#006600]"
+                  : "text-white hover:bg-white/10 hover:text-[#DC241f]",
+              )}
+            >
+              Sign in
+            </a>
+            <a
+              href={SIGN_UP}
+              className={cn(
+                "hidden xl:inline-flex items-center h-11 px-6 ml-1 mr-3 rounded-full border-2 text-sm font-semibold transition-colors",
+                scrolled
+                  ? "border-[#006600] text-[#006600] hover:bg-[#006600] hover:text-white"
+                  : "border-white text-white hover:bg-white hover:text-black",
+              )}
+            >
+              Sign up
+            </a>
             <Button
             variant="default"
             size="lg"
@@ -202,6 +240,18 @@ export default function Header() {
               );
             })}
             <div className="grid grid-cols-2 gap-3 mt-4">
+              <a
+                href={SIGN_IN}
+                className="inline-flex h-11 items-center justify-center rounded-full border border-[#006600] text-sm font-medium text-[#006600] hover:bg-[#006600] hover:text-white"
+              >
+                Sign in
+              </a>
+              <a
+                href={SIGN_UP}
+                className="inline-flex h-11 items-center justify-center rounded-full bg-[#006600] text-sm font-medium text-white hover:bg-[#004d00]"
+              >
+                Sign up
+              </a>
               {/* <Button
                 variant="outline"
                 size="lg"
