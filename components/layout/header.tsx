@@ -7,6 +7,11 @@ import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+// Both open the blood mobilisation system. They are plain links, not <Link>,
+// because /bms is a separate app and needs a full page load.
+const SIGN_IN = "/bms/login"
+const SIGN_UP = "/bms/register"
+
 // Dropdown menu component for navigation
 function DropdownMenu({ link, scrolled }: { link: any, scrolled: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -104,7 +109,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-1">
+        <nav className="hidden xl:flex items-center space-x-1">
           {NAV_LINKS.map((link) => {
             if (link.isDropdown) {
               return (
@@ -134,7 +139,29 @@ export default function Header() {
         </nav>
 
         {/* CTA Button */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden xl:flex items-center">
+            <a
+              href={SIGN_IN}
+              className={cn(
+                "inline-flex items-center font-medium text-sm transition-colors py-2 px-4 rounded-md",
+                scrolled
+                  ? "text-black hover:bg-[#006600]/10 hover:text-[#006600]"
+                  : "text-white hover:bg-white/10 hover:text-[#DC241f]",
+              )}
+            >
+              Sign in
+            </a>
+            <a
+              href={SIGN_UP}
+              className={cn(
+                "inline-flex items-center h-11 px-6 ml-1 mr-3 rounded-full border-2 text-sm font-semibold transition-colors",
+                scrolled
+                  ? "border-[#006600] text-[#006600] hover:bg-[#006600] hover:text-white"
+                  : "border-white text-white hover:bg-white hover:text-black",
+              )}
+            >
+              Sign up
+            </a>
             <Button
             variant="default"
             size="lg"
@@ -153,7 +180,7 @@ export default function Header() {
         {/* Mobile Menu Button */}
         <button
           className={cn(
-            "md:hidden p-2 rounded-full",
+            "xl:hidden p-2 rounded-full",
             scrolled ? "bg-[#DC241f]/10 text-[#DC241f]" : "bg-white/10 text-white",
           )}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -165,7 +192,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-md py-4 px-4 z-50">
+        <div className="xl:hidden absolute top-full left-0 w-full bg-white shadow-md py-4 px-4 z-50">
           <nav className="flex flex-col space-y-2">
             {NAV_LINKS.map((link) => {
               if (link.isDropdown) {
@@ -201,7 +228,19 @@ export default function Header() {
                 </Link>
               );
             })}
-            <div className="grid grid-cols-2 gap-3 mt-4">
+            <div className="grid grid-cols-2 gap-3 mt-4 md:max-w-md">
+              <a
+                href={SIGN_IN}
+                className="inline-flex h-11 items-center justify-center rounded-full border border-[#006600] text-sm font-medium text-[#006600] hover:bg-[#006600] hover:text-white"
+              >
+                Sign in
+              </a>
+              <a
+                href={SIGN_UP}
+                className="inline-flex h-11 items-center justify-center rounded-full bg-[#006600] text-sm font-medium text-white hover:bg-[#004d00]"
+              >
+                Sign up
+              </a>
               {/* <Button
                 variant="outline"
                 size="lg"
