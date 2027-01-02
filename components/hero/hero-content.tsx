@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import StatsRow from "@/components/hero/stats-row"
 import { useCallback } from "react"
+import { Smartphone } from "lucide-react"
 
 export default function HeroContent() {
   // Memoize the animation variant to prevent unnecessary re-renders in React 19
@@ -51,10 +52,17 @@ export default function HeroContent() {
         <span className="text-[#DC241f] font-bold">3 lives</span> and strengthen our nation's healthcare system.
       </p>
 
+      {/* A plain link: the app's page is in the blood mobilisation system at /bms. */}
+      <a
+        href="/bms/install"
+        className="mb-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white bg-[#006600] px-7 font-semibold text-white transition-colors hover:bg-[#004d00] max-sm:w-full"
+      >
+        <Smartphone size={20} aria-hidden="true" />
+        Get the app
+      </a>
+
       {/* Stats Row */}
       <StatsRow />
-
-      {/* CTA Buttons */}
     </motion.div>
   )
 }

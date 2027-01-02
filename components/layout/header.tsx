@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { NAV_LINKS } from "@/lib/constants"
-import { Menu, X, ChevronDown } from "lucide-react"
+import { Menu, X, ChevronDown, Smartphone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils"
 // because /bms is a separate app and needs a full page load.
 const SIGN_IN = "/bms/login"
 const SIGN_UP = "/bms/register"
+// Shows how to add KBBF to the home screen; on a computer it gives a code to scan with a phone.
+const GET_APP = "/bms/install"
 
 // Dropdown menu component for navigation
 function DropdownMenu({ link, scrolled }: { link: any, scrolled: boolean }) {
@@ -141,6 +143,18 @@ export default function Header() {
         {/* CTA Button */}
         <div className="hidden xl:flex items-center">
             <a
+              href={GET_APP}
+              className={cn(
+                "inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-sm transition-colors py-2 px-3 rounded-md",
+                scrolled
+                  ? "text-black hover:bg-[#006600]/10 hover:text-[#006600]"
+                  : "text-white hover:bg-white/10 hover:text-[#DC241f]",
+              )}
+            >
+              <Smartphone size={16} aria-hidden="true" />
+              Get the app
+            </a>
+            <a
               href={SIGN_IN}
               className={cn(
                 "inline-flex items-center font-medium text-sm transition-colors py-2 px-4 rounded-md",
@@ -229,6 +243,13 @@ export default function Header() {
               );
             })}
             <div className="grid grid-cols-2 gap-3 mt-4 md:max-w-md">
+              <a
+                href={GET_APP}
+                className="col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-black text-sm font-medium text-white hover:bg-gray-800"
+              >
+                <Smartphone size={18} aria-hidden="true" />
+                Get the app
+              </a>
               <a
                 href={SIGN_IN}
                 className="inline-flex h-11 items-center justify-center rounded-full border border-[#006600] text-sm font-medium text-[#006600] hover:bg-[#006600] hover:text-white"
